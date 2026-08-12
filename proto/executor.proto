@@ -478,6 +478,26 @@ message ExplainForConnection {
 	optional uint64 connection_id = 1 [(gogoproto.nullable) = false];
 }
 
+// FTSExecutionSummary records full-text-search runtime statistics for one executor.
+message FTSExecutionSummary {
+	optional uint64 index_query_time_sum_ns = 1;
+	optional uint64 shard_count = 2;
+	optional uint64 full_fallback_shard_count = 3;
+	optional uint64 tantivy_index_count = 4;
+	optional uint64 merge_mvcc_time_sum_ns = 5;
+	optional uint64 merge_mvcc_output_count = 6;
+	optional uint64 index_hit_count = 7;
+	optional uint64 unindexed_read_count = 8;
+	optional uint64 fallback_eval_count = 9;
+	optional uint64 fallback_processing_time_sum_ns = 10;
+	optional uint64 fallback_match_count = 11;
+	optional uint64 output_count = 12;
+	optional uint64 row_lookup_time_sum_ns = 13;
+	optional bool used_row_lookup = 14;
+	optional uint64 shard_query_time_sum_ns = 15;
+	optional uint64 full_fallback_query_time_sum_ns = 16;
+}
+
 message ExecutorExecutionSummary {
 	// Total time cost in this executor. Includes self time cost and children time cost.
 	optional uint64 time_processed_ns = 1;
@@ -508,6 +528,11 @@ message ExecutorExecutionSummary {
 
 	// Only for tiflash, records network info.
 	optional TiFlashNetWorkSummary tiflash_network_summary = 9;
+
+	// FTS runtime statistics reported by the executor. An absent message means the
+	// executor did not report FTS statistics; a present zero-valued message means
+	// it reported statistics but had no measurable FTS work.
+	optional FTSExecutionSummary fts = 11;
 }
 
 message TiFlashExecutionInfo {

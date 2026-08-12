@@ -963,6 +963,10 @@
               {
                 "name": "TypeIndexLookUp",
                 "integer": 20
+              },
+              {
+                "name": "TypeExplainForConnection",
+                "integer": 21
               }
             ]
           },
@@ -1473,6 +1477,12 @@
                 "id": 25,
                 "name": "parent_idx",
                 "type": "uint32",
+                "optional": true
+              },
+              {
+                "id": 26,
+                "name": "explain_for_connection",
+                "type": "ExplainForConnection",
                 "optional": true
               }
             ]
@@ -2884,6 +2894,124 @@
             ]
           },
           {
+            "name": "ExplainForConnection",
+            "fields": [
+              {
+                "id": 1,
+                "name": "connection_id",
+                "type": "uint64",
+                "optional": true,
+                "options": [
+                  {
+                    "name": "(gogoproto.nullable)",
+                    "value": "false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "FTSExecutionSummary",
+            "fields": [
+              {
+                "id": 1,
+                "name": "index_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 2,
+                "name": "shard_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 3,
+                "name": "full_fallback_shard_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 4,
+                "name": "tantivy_index_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 5,
+                "name": "merge_mvcc_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 6,
+                "name": "merge_mvcc_output_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 7,
+                "name": "index_hit_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 8,
+                "name": "unindexed_read_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 9,
+                "name": "fallback_eval_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 10,
+                "name": "fallback_processing_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 11,
+                "name": "fallback_match_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 12,
+                "name": "output_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 13,
+                "name": "row_lookup_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 14,
+                "name": "used_row_lookup",
+                "type": "bool",
+                "optional": true
+              },
+              {
+                "id": 15,
+                "name": "shard_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 16,
+                "name": "full_fallback_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              }
+            ]
+          },
+          {
             "name": "ExecutorExecutionSummary",
             "fields": [
               {
@@ -2944,6 +3072,12 @@
                 "id": 9,
                 "name": "tiflash_network_summary",
                 "type": "TiFlashNetWorkSummary",
+                "optional": true
+              },
+              {
+                "id": 11,
+                "name": "fts",
+                "type": "FTSExecutionSummary",
                 "optional": true
               }
             ]
