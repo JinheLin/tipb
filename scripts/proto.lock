@@ -2969,7 +2969,7 @@
               },
               {
                 "id": 10,
-                "name": "fallback_processing_time_sum_ns",
+                "name": "fallback_eval_time_sum_ns",
                 "type": "uint64",
                 "optional": true
               },
@@ -2981,7 +2981,7 @@
               },
               {
                 "id": 12,
-                "name": "output_count",
+                "name": "fts_candidate_count",
                 "type": "uint64",
                 "optional": true
               },

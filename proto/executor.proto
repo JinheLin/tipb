@@ -489,9 +489,9 @@ message FTSExecutionSummary {
 	optional uint64 index_hit_count = 7;
 	optional uint64 unindexed_read_count = 8;
 	optional uint64 fallback_eval_count = 9;
-	optional uint64 fallback_processing_time_sum_ns = 10;
+	optional uint64 fallback_eval_time_sum_ns = 10;
 	optional uint64 fallback_match_count = 11;
-	optional uint64 output_count = 12;
+	optional uint64 fts_candidate_count = 12;
 	optional uint64 row_lookup_time_sum_ns = 13;
 	optional bool used_row_lookup = 14;
 	optional uint64 shard_query_time_sum_ns = 15;
