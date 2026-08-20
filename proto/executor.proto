@@ -497,6 +497,10 @@ message FTSExecutionSummary {
 	optional uint64 shard_query_time_sum_ns = 15;
 	optional uint64 full_fallback_query_time_sum_ns = 16;
 	optional uint64 unindexed_read_time_sum_ns = 17;
+	// Number of query tokens produced by the parser/analyzer for this FTS
+	// executor. The value is identical across tasks of the same executor and
+	// must not be summed within that executor.
+	optional uint64 query_token_count = 18;
 }
 
 message ExecutorExecutionSummary {

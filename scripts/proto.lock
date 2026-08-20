@@ -3014,6 +3014,12 @@
                 "name": "unindexed_read_time_sum_ns",
                 "type": "uint64",
                 "optional": true
+              },
+              {
+                "id": 18,
+                "name": "query_token_count",
+                "type": "uint64",
+                "optional": true
               }
             ]
           },
