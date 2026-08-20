@@ -3020,6 +3020,12 @@
                 "name": "query_token_count",
                 "type": "uint64",
                 "optional": true
+              },
+              {
+                "id": 19,
+                "name": "row_lookup_count",
+                "type": "uint64",
+                "optional": true
               }
             ]
           },

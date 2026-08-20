@@ -76,11 +76,13 @@ func TestNewReaderDistinguishesAbsentAndZeroFTSExecutionSummary(t *testing.T) {
 	}
 }
 
-func TestFTSExecutionSummaryPreservesOptionalQueryTokenCount(t *testing.T) {
+func TestFTSExecutionSummaryPreservesOptionalDerivedFields(t *testing.T) {
 	queryTokenCount := uint64(3)
+	rowLookupCount := uint64(7)
 	encoded, err := proto.Marshal(&ExecutorExecutionSummary{
 		Fts: &FTSExecutionSummary{
 			QueryTokenCount: &queryTokenCount,
+			RowLookupCount:  &rowLookupCount,
 		},
 	})
 	if err != nil {
@@ -96,6 +98,12 @@ func TestFTSExecutionSummaryPreservesOptionalQueryTokenCount(t *testing.T) {
 	}
 	if got := decoded.Fts.GetQueryTokenCount(); got != queryTokenCount {
 		t.Fatalf("unexpected FTS query token count: got %d, want %d", got, queryTokenCount)
+	}
+	if decoded.Fts.RowLookupCount == nil {
+		t.Fatal("expected present FTS row lookup count")
+	}
+	if got := decoded.Fts.GetRowLookupCount(); got != rowLookupCount {
+		t.Fatalf("unexpected FTS row lookup count: got %d, want %d", got, rowLookupCount)
 	}
 
 	emptyEncoded, err := proto.Marshal(&ExecutorExecutionSummary{
@@ -113,5 +121,8 @@ func TestFTSExecutionSummaryPreservesOptionalQueryTokenCount(t *testing.T) {
 	}
 	if emptyDecoded.Fts.QueryTokenCount != nil {
 		t.Fatalf("expected absent FTS query token count, got %d", emptyDecoded.Fts.GetQueryTokenCount())
+	}
+	if emptyDecoded.Fts.RowLookupCount != nil {
+		t.Fatalf("expected absent FTS row lookup count, got %d", emptyDecoded.Fts.GetRowLookupCount())
 	}
 }

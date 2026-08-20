@@ -501,6 +501,10 @@ message FTSExecutionSummary {
 	// executor. The value is identical across tasks of the same executor and
 	// must not be summed within that executor.
 	optional uint64 query_token_count = 18;
+	// Number of candidates that actually entered row-store lookup. TiFlash
+	// derives this before candidate counts and lookup flags from different
+	// readers are merged, so consumers can safely sum it.
+	optional uint64 row_lookup_count = 19;
 }
 
 message ExecutorExecutionSummary {
