@@ -827,4 +827,6 @@ message FTSExecutionSummary {
 	optional uint64 index_cross_source_mvcc_output_count = 30;
 	optional uint64 index_cross_source_mvcc_time_sum_ns = 31;
 	optional uint64 index_prepare_time_sum_ns = 32;
+	// Scored fallback matching on prepared documents, included in fallback_eval_time_sum_ns.
+	optional uint64 fallback_score_time_sum_ns = 33;
 }

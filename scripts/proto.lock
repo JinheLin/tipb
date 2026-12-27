@@ -4204,6 +4204,12 @@
                 "name": "index_prepare_time_sum_ns",
                 "type": "uint64",
                 "optional": true
+              },
+              {
+                "id": 33,
+                "name": "fallback_score_time_sum_ns",
+                "type": "uint64",
+                "optional": true
               }
             ]
           }
